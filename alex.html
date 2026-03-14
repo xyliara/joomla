@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HER | Salmverse Luxury</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --deep-emerald: #043f34;
+            --sage-green: #71967d;
+            --dusty-mint: #afcab8;
+            --soft-mint: #b6e5d2;
+            --white: #ffffff;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        html, body { 
+            background: linear-gradient(180deg, var(--deep-emerald) 0%, var(--sage-green) 40%, var(--dusty-mint) 70%, var(--soft-mint) 100%) !important;
+            background-attachment: fixed;
+            color: var(--white); 
+            font-family: 'Inter', sans-serif; 
+            line-height: 1.6;
+        }
+
+        /* FILM GRAIN */
+        body::after {
+            content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            opacity: 0.04; background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/76/1k_grain.png');
+            pointer-events: none; z-index: 9999;
+        }
+
+        /* NAVIGATION */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 2rem 8vw; position: absolute; width: 100%; z-index: 100;
+        }
+        .logo { font-family: 'Bodoni Moda', serif; font-size: 1.5rem; letter-spacing: 5px; font-weight: 700; }
+        .nav-links { display: flex; gap: 2rem; list-style: none; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 2px; }
+
+        /* HERO SECTION */
+        .hero { 
+            height: 100vh; display: grid; grid-template-columns: 1fr 1fr; 
+            align-items: center; padding: 0 8vw; gap: 5vw;
+        }
+        .hero-content h1 { 
+            font-family: 'Bodoni Moda', serif; font-size: 5vw; line-height: 1.1; 
+            text-transform: uppercase; margin-bottom: 2rem;
+        }
+        .cta-button {
+            display: inline-block; padding: 1rem 2.5rem; background: var(--white);
+            color: var(--deep-emerald); text-decoration: none; font-weight: 700;
+            text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px;
+            transition: 0.3s; border: 1px solid var(--white);
+        }
+        .cta-button:hover { background: transparent; color: var(--white); }
+
+        /* SOCIAL PROOF */
+        .social-proof {
+            background: rgba(0,0,0,0.2); padding: 3rem 8vw; text-align: center;
+            text-transform: uppercase; letter-spacing: 4px; font-size: 0.8rem;
+        }
+
+        /* ABOUT SECTION */
+        .about-section {
+            padding: 10vh 8vw; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 8vw;
+        }
+        .about-image { aspect-ratio: 1/1; border-radius: 50%; overflow: hidden; border: 1px solid var(--glass); }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* KEY FEATURES / OFFERS */
+        .features { padding: 10vh 8vw; text-align: center; }
+        .features-grid { 
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem;
+        }
+        .feature-card { 
+            background: var(--glass); backdrop-filter: blur(10px); padding: 3rem 2rem;
+            border: 1px solid rgba(255,255,255,0.1); aspect-ratio: 4/5; display: flex;
+            flex-direction: column; justify-content: center;
+        }
+        .feature-card h3 { font-family: 'Bodoni Moda', serif; font-size: 1.5rem; margin-bottom: 1rem; }
+
+        /* LEAD MAGNET / CONTENT SECTION */
+        .lead-magnet {
+            padding: 10vh 8vw; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 5vw;
+        }
+        .visual-panel { 
+            aspect-ratio: 4/3; background: #000; overflow: hidden; 
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3); border: 1px solid var(--glass);
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        footer { 
+            padding: 5vh 8vw; border-top: 1px solid var(--glass);
+            text-align: center; color: var(--deep-emerald);
+            font-size: 0.7rem; letter-spacing: 3px; font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .hero, .about-section, .lead-magnet, .features-grid { grid-template-columns: 1fr; }
+            nav .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v18.0"></script>
+
+    <nav>
+        <div class="logo">HER</div>
+        <ul class="nav-links">
+            <li>About</li>
+            <li>Collections</li>
+            <li>Inquiry</li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p style="letter-spacing: 5px; margin-bottom: 1rem; font-size: 0.8rem;">SALMVERSE SERIES</p>
+            <h1>THE ART OF INNER STRENGTH</h1>
+            <p style="margin-bottom: 2.5rem; max-width: 400px; opacity: 0.8;">A curation of elegance designed for the woman who leads with grace and wears her power.</p>
+            <a href="#" class="cta-button">Explore Collection</a>
+        </div>
+        <div class="visual-panel">
+            <img src="https://images.unsplash.com/photo-1515562141207-7a18b5ce7142?q=80&w=1200" style="width:100%; height:100%; object-fit:cover;">
+        </div>
+    </section>
+
+    <div class="social-proof">
+        As Seen In: Vogue &nbsp; | &nbsp; Harper's Bazaar &nbsp; | &nbsp; Elle
+    </div>
+
+    <section class="about-section">
+        <div class="about-image">
+            <img src="https://scontent.fcrk2-3.fna.fbcdn.net/v/t39.30808-6/630201748_1372511944915637_4891320444359790831_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=13d280&_nc_eui2=AeGoyd6Qf8vPUEr-VyWqiVZ7uk1TnMAzFD26TVOcwDMUPVtY2XVMD8C-YxrE1nIvXrgf5yeIKnuh_jx4QpU8fXor&_nc_ohc=wshBGtPYiVkQ7kNvwHvMqzU&_nc_oc=AdmS0QG7x2Iuw0BdrAs3XaPkzy4ZCJS6o9akkmRHLsFfwUjxmqLYsnnupHUEbVS3jtQ&_nc_zt=23&_nc_ht=scontent.fcrk2-3.fna&_nc_gid=2HM3lC9ct2o7jr5KKp6mlA&_nc_ss=8&oh=00_AfwT3ZX3Omhm2XXTCO3o_RF2iYzM0-ZJLxepC9GH1i9GGg&oe=69AE16C3" alt="The Designer">
+        </div>
+        <div class="info-panel">
+            <p class="tagline">Behind the Craft</p>
+            <h2 style="font-family: 'Bodoni Moda', serif; font-size: 3rem; margin-bottom: 1.5rem;">The Vision</h2>
+            <p>Every piece in the Aurora and Luna collections is a testament to timeless craftsmanship. We don't just create jewelry; we forge symbols of resilience.</p>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 style="font-family: 'Bodoni Moda', serif; font-size: 2.5rem;">Curated Collections</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>THE AURORA</h3>
+                <p>Diamond-encrusted silver reflecting inner strength.</p>
+            </div>
+            <div class="feature-card" style="border: 2px solid var(--white);">
+                <h3>LUNA LAYERED</h3>
+                <p>Sophisticated 18k gold fluid motion.</p>
+            </div>
+            <div class="feature-card">
+                <h3>CELESTIAL</h3>
+                <p>Sapphire drops for the modern icon.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="lead-magnet">
+        <div class="info-panel">
+            <h2 style="font-family: 'Bodoni Moda', serif; font-size: 3rem; margin-bottom: 1.5rem;">NOIR DIAMOND</h2>
+            <p style="margin-bottom: 2rem;">Experience the cinematic Series. Get exclusive access to the Noir Diamond private viewing.</p>
+            <a href="#" class="cta-button" style="background: var(--deep-emerald); color: var(--white); border-color: var(--deep-emerald);">Request Invite</a>
+        </div>
+        <div class="visual-panel">
+            <div class="fb-video" 
+                 data-href="https://www.facebook.com/reel/1aCpGHfd6h/" 
+                 data-width="auto" 
+                 data-show-text="false">
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>SALMVERSE LUXURY SERIES</p>
+        <p style="margin-top: 10px; opacity: 0.6;">© 2026 ALEXIE ANDAYA MAGAN | ALL RIGHTS RESERVED</p>
+    </footer>
+
+</body>
+</html>
